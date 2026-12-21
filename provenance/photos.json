@@ -1,0 +1,189 @@
+[
+  {
+    "id": "capability-voice-ai",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/black-microphone-164929/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/164929/pexels-photo-164929.jpeg",
+    "originalSize": [
+      5184,
+      3456
+    ],
+    "originalSha256": "048f354d14ae91f4fa0f45690f45427c4839741edfb2cde00495f48e5ebc9d82",
+    "crop": "center"
+  },
+  {
+    "id": "capability-chatbots",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/person-holding-android-smartphone-with-black-screen-301718/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/301718/pexels-photo-301718.jpeg",
+    "originalSize": [
+      4000,
+      2352
+    ],
+    "originalSha256": "63fe68fd9ab6c47e8e5cfac7ce78f1781cc30c1d257115ab05d158542259be48",
+    "crop": "center"
+  },
+  {
+    "id": "capability-generative-ai",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/macro-photo-of-color-pencil-tips-35798/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/35798/color-crayons-colored-to-color.jpg",
+    "originalSize": [
+      3409,
+      2276
+    ],
+    "originalSha256": "21e430bd54e9becc1d4731946895361d39683b008e0121abfa0086ffb2ecd0ca",
+    "crop": "center"
+  },
+  {
+    "id": "capability-knowledge-search",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/brown-handle-magnifying-glass-268460/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/268460/pexels-photo-268460.jpeg",
+    "originalSize": [
+      5184,
+      3888
+    ],
+    "originalSha256": "e46f1574a4c3dbe92b3e97b3af6b4ee426dfbc753c0d16a79747e3fef8ea7118",
+    "crop": "center"
+  },
+  {
+    "id": "capability-automation",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/grayscale-photo-of-gears-221028/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/221028/pexels-photo-221028.jpeg",
+    "originalSize": [
+      4608,
+      3456
+    ],
+    "originalSha256": "060bc7f60a22a50e9d5dd017907ec89c05970bd2e755c10399aef19e066ac7ca",
+    "crop": "center"
+  },
+  {
+    "id": "capability-predictive-analytics",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/numbers-on-monitor-534216/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/534216/pexels-photo-534216.jpeg",
+    "originalSize": [
+      5567,
+      3049
+    ],
+    "originalSha256": "670353f01bceda33f723d08a580370ad52c693c8e915876d372c08fb2bc2e9ef",
+    "crop": [
+      120,
+      490,
+      4096,
+      2304
+    ]
+  },
+  {
+    "id": "capability-custom-ai",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/blue-ethernet-cable-415043/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/415043/pexels-photo-415043.jpeg",
+    "originalSize": [
+      2000,
+      1330
+    ],
+    "originalSha256": "d440438971b1b7bb18ad3ba691df3126775bbda74f67c62ca624f8e7972a2045",
+    "crop": "center"
+  },
+  {
+    "id": "stock-policy-answer-assistant",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/closeup-photography-of-book-pages-261866/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/261866/pexels-photo-261866.jpeg",
+    "originalSize": [
+      3872,
+      2592
+    ],
+    "originalSha256": "38f79b750e731a796d18c351792b2774388a75c416fab6723da54301f4629864",
+    "crop": "center"
+  },
+  {
+    "id": "stock-inbound-call-routing",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/green-black-telephone-207602/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/207602/pexels-photo-207602.jpeg",
+    "originalSize": [
+      4184,
+      1951
+    ],
+    "originalSha256": "3b72d5eafa66809374d4d1a98a543436d7ea1fb7974e323f045144918049dbb1",
+    "crop": "center"
+  },
+  {
+    "id": "stock-approval-workflow-assistant",
+    "creator": "ClickerHappy",
+    "source": "https://www.pexels.com/photo/business-college-composition-desk-419635/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/419635/notebook-empty-design-paper-419635.jpeg",
+    "originalSize": [
+      6016,
+      4000
+    ],
+    "originalSha256": "e1f3d125ce0588f0b8d5cce886f332b62dd3fc1627c82c604eb88b26ce7fe854",
+    "crop": "center"
+  },
+  {
+    "id": "stock-document-intake-review",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/two-red-paper-organizers-265024/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/265024/pexels-photo-265024.jpeg",
+    "originalSize": [
+      4232,
+      2817
+    ],
+    "originalSha256": "9fa81ce67d6b5251d1ea8c79603794af339895c39c306809dc3f1ee943f99210",
+    "crop": "center"
+  },
+  {
+    "id": "stock-candidate-shortlisting-support",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/black-2-drawer-of-dresser-close-up-photography-159495/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/159495/back-to-school-registerbox-stationery-paper-goods-159495.jpeg",
+    "originalSize": [
+      2000,
+      1210
+    ],
+    "originalSha256": "2606415496308cda8223f9aac82c9c7e509ddacefe83af6eb37afa401b5da1e1",
+    "crop": "center"
+  },
+  {
+    "id": "stock-demand-forecasting",
+    "creator": "Pixabay",
+    "source": "https://www.pexels.com/photo/multi-colored-folders-piled-up-159519/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://images.pexels.com/photos/159519/back-to-school-paper-colored-paper-stationery-159519.jpeg",
+    "originalSize": [
+      6017,
+      4003
+    ],
+    "originalSha256": "56be324039bb67adc8a2206b5440e6df805f744a8cdc7236ea98acf13148b23b",
+    "crop": "center"
+  }
+]

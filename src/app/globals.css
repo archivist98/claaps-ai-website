@@ -1,0 +1,747 @@
+@import 'tailwindcss';
+
+/* 03 Sage & Graphite. Quiet rules separate content. Strong rules identify controls. */
+@theme {
+  --color-*: initial;
+  --color-paper: #d5ded6;
+  --color-surface: #e5e9df;
+  --color-ink: #1d342f;
+  --color-ink-muted: #41554c;
+  --color-mist: #c6d3c9;
+  --color-line: #a3b4a8;
+  --color-line-strong: #586c60;
+  --color-steel-950: #1d4839;
+  --color-steel-900: #286149;
+  --color-steel-800: #184733;
+  --color-steel-700: #20513a;
+  --color-steel-200: #8da897;
+  --color-steel-100: #b5cdbc;
+  --color-steel-50: #d0e3d5;
+  --color-on-action: #f8faf1;
+  --color-on-dark: #f8faf1;
+  --color-on-dark-muted: #e5e9df;
+  --color-red-500: #af3340;
+  --color-red-600: #9d2634;
+  --color-red-700: #861829;
+  --color-red-200: #be8c84;
+  --color-red-100: #f0cfc2;
+  --color-red-50: #f1e1d4;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Type */
+  --font-display: var(--font-archivo), 'Arial', sans-serif;
+  --font-sans: var(--font-atkinson), 'Segoe UI', system-ui, sans-serif;
+
+  --text-caption: 0.84375rem;
+  --text-caption--line-height: 1.45;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-h4: 1.1875rem;
+  --text-h4--line-height: 1.3;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-h3--line-height: 1.22;
+  --text-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.35rem);
+  --text-h2--line-height: 1.08;
+  --text-h1: clamp(2.25rem, 1.5rem + 3.1vw, 3.3rem);
+  --text-h1--line-height: 1.04;
+  --text-display: clamp(2.5rem, 1.6rem + 3.9vw, 4rem);
+  --text-display--line-height: 1;
+
+  /* Layout */
+  --container-page: 78rem;
+  --container-prose: 40rem;
+  --breakpoint-xs: 26rem;
+
+  --radius-xs: 0.2rem;
+  --radius-sm: 0.3rem;
+  --radius-md: 0.4rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.7rem;
+
+  --shadow-raise: 0 2px 4px rgb(42 55 43 / 0.06);
+  --shadow-float: 0 14px 38px -18px rgb(42 55 43 / 0.34);
+  --shadow-lift: 0 10px 22px -12px rgb(42 55 43 / 0.28);
+
+  /*
+   * Motion: short and functional. Feedback 100–160 ms, state changes 240 ms,
+   * panels 320 ms, the first-screen entrance 560 ms. Nothing waits for scroll.
+   */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.5, 0, 0.75, 0);
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-medium: 320ms;
+  --duration-slow: 560ms;
+
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-feature-settings: 'kern';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1 0 auto;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-stretch: 101%;
+    font-weight: 640;
+    color: var(--color-ink);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    letter-spacing: -0.032em;
+  }
+
+  h2 {
+    letter-spacing: -0.026em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  ::selection {
+    background: var(--color-steel-100);
+    color: var(--color-steel-950);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-red-600);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-red-600);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-steel-900);
+    color: var(--color-on-action);
+    font-weight: 600;
+    transition: top var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .skip-link:focus-visible {
+    top: 1rem;
+  }
+
+  /* Small uppercase label above a heading or inside a product card */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-stretch: 108%;
+    font-size: 0.84375rem;
+    font-weight: 700;
+    letter-spacing: 0.095em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  /* Long-form text inside detail pages */
+  .prose-copy p + p {
+    margin-top: 1rem;
+  }
+
+  .numeric {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* First screen: plays from the first paint, without JavaScript. */
+  .enter {
+    animation: enter-rise var(--duration-slow) var(--ease-out-expo) both;
+    animation-delay: calc(var(--enter-step, 0) * 70ms);
+  }
+
+  /* A view changing in place: a new result, an error summary, a preview. */
+  .state-in {
+    animation: state-in var(--duration-base) var(--ease-out-quart) both;
+  }
+
+  .fade-in {
+    animation: fade-in var(--duration-base) var(--ease-out-quart) both;
+  }
+
+  /* Opens to its natural height when it appears (hand-over, notes). */
+  .expand-in {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--duration-medium) var(--ease-out-expo);
+  }
+
+  .expand-in > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @starting-style {
+    .expand-in {
+      grid-template-rows: 0fr;
+    }
+  }
+
+  /* Determinate progress while an example checks its rules. */
+  .progress-fill {
+    transform-origin: left center;
+    animation: scale-x-in var(--progress-duration, 480ms) var(--ease-in-out) both;
+  }
+
+  /* Underline that grows from the start of the label. */
+  .link-grow {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    padding-bottom: 1px;
+    transition: background-size var(--duration-medium) var(--ease-out-expo);
+  }
+
+  .link-grow:hover,
+  .link-grow:focus-visible,
+  :is(.group:hover, .group:has(a:focus-visible)) .link-grow {
+    background-size: 100% 1px;
+  }
+
+  /* Cards answer the pointer: a small lift, a deeper shadow, the image eases in. */
+  .card-lift {
+    transition:
+      transform var(--duration-base) var(--ease-out-quart),
+      box-shadow var(--duration-base) var(--ease-out-quart),
+      border-color var(--duration-base) var(--ease-out-quart);
+  }
+
+  .card-lift:is(:hover, :has(a:focus-visible)) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--color-line-strong);
+  }
+
+  .card-lift .card-image {
+    transition: transform var(--duration-slow) var(--ease-out-expo);
+  }
+
+  .card-lift:is(:hover, :has(a:focus-visible)) .card-image {
+    transform: scale(1.01);
+  }
+
+  /* Capabilities menu: drops from its trigger. */
+  .menu-panel {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition:
+      opacity 140ms var(--ease-exit),
+      transform 160ms var(--ease-exit),
+      visibility 0s linear 160ms;
+  }
+
+  .menu-panel[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 200ms var(--ease-out-quart),
+      transform 280ms var(--ease-out-expo),
+      visibility 0s;
+  }
+
+  /* Phone menu: the sheet settles in; it leaves quicker. */
+  .menu-sheet {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 160ms var(--ease-exit),
+      transform 180ms var(--ease-exit),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  .menu-sheet[open] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 220ms var(--ease-out-quart),
+      transform 320ms var(--ease-out-expo),
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+  }
+
+  @starting-style {
+    .menu-sheet[open] {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Tab panels in the capability explorer swap with a short crossfade. */
+  .panel-in {
+    animation: panel-in var(--duration-base) var(--ease-out-quart) both;
+  }
+
+  /*
+   * Cards that scroll into view settle in once (RiseObserver). The class is
+   * only ever added to content that is already visible and stays readable
+   * throughout; without JavaScript, or with reduced motion, nothing moves.
+   */
+  .risen {
+    animation: rise-in 640ms var(--ease-out-expo) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes state-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes scale-x-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /*
+   * Animations are removed, not shortened: every element's resting style is
+   * its finished state.
+   */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-lift:is(:hover, :has(a:focus-visible)),
+  .card-lift:is(:hover, :has(a:focus-visible)) .card-image {
+    transform: none;
+  }
+}
+
+/* The system preference never selects a theme. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #252a2b;
+  --color-surface: #323a39;
+  --color-ink: #e7e6d9;
+  --color-ink-muted: #c2cfc6;
+  --color-line: #53625e;
+  --color-line-strong: #9bafa5;
+  --color-mist: #3a4543;
+  --color-steel-950: #f4d595;
+  --color-steel-900: #e1b969;
+  --color-steel-800: #f3cf88;
+  --color-steel-700: #ebc682;
+  --color-steel-200: #887c65;
+  --color-steel-100: #625942;
+  --color-steel-50: #413d32;
+  --color-on-action: #202727;
+  --color-on-dark: #f6f2df;
+  --color-on-dark-muted: #dedfce;
+  --color-red-500: #ffc0b3;
+  --color-red-600: #ffae99;
+  --color-red-700: #ffcab8;
+  --color-red-200: #9a675c;
+  --color-red-100: #5e3d38;
+  --color-red-50: #472f2c;
+}
+.theme-toggle .sun,
+html[data-theme='dark'] .theme-toggle .moon {
+  display: none;
+}
+html[data-theme='dark'] .theme-toggle .sun {
+  display: block;
+}
+html[data-theme='dark'] .brand-link {
+  background: #e5e9df;
+  box-shadow: 0 0 0 4px #e5e9df;
+}
+html[data-theme='dark'] .brand-link:focus-visible {
+  outline-offset: 7px;
+}
+html[data-theme='dark'] .bg-steel-950 {
+  background: #19201f;
+}
+html[data-theme='dark'] .bg-steel-950 .bg-on-action {
+  background: #e1b969;
+  color: #202727;
+}
+.bg-steel-950 :focus-visible {
+  outline-color: var(--color-on-dark);
+}
+summary::marker {
+  color: var(--color-steel-900);
+}
+@media (max-width: 460px) {
+  header > div:first-child {
+    padding-inline: 14px;
+    gap: 4px;
+  }
+  .header-actions {
+    gap: 2px;
+  }
+  .header-actions > a:last-of-type {
+    padding-inline: 10px;
+  }
+  header .brand-link img {
+    height: 29px !important;
+  }
+}
+@media (max-width: 359px) {
+  header .brand-link img {
+    height: 25px !important;
+  }
+}
+@layer components {
+  .explorer,
+  .discovery,
+  .preview-dialog {
+    --accent: var(--local, var(--color-steel-900));
+  }
+  [data-theme='dark'] :is(.explorer, .discovery, .preview-dialog) {
+    --accent: var(--night, var(--color-steel-900));
+  }
+  .discovery {
+    position: relative;
+    transition:
+      transform 200ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+  .solution-tile {
+    box-shadow: var(--shadow-raise);
+  }
+  .discovery img {
+    transition: transform 260ms ease-out;
+  }
+  .gallery {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .gallery button {
+    background: var(--color-paper);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  .gallery button > span:first-child {
+    width: 100%;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+  .gallery-name {
+    display: grid;
+    align-content: center;
+    flex: 1;
+    min-height: 3.3rem;
+    padding: 0.45rem 0.55rem;
+    text-align: left;
+    font: 650 0.96rem/1.22 var(--font-display);
+    text-wrap: balance;
+  }
+  .gallery .image-fallback {
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .gallery .image-fallback span:first-of-type {
+    display: none;
+  }
+  .gallery .image-fallback span:last-of-type {
+    font-size: 0.75rem;
+    line-height: 1.15;
+  }
+  .showcase {
+    margin-top: 1.25rem;
+    border-top: 2px solid var(--accent);
+    padding-top: 1.2rem;
+    display: grid;
+    grid-template-columns: 1.4fr 1.14fr 0.85fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .examples {
+    border-left: 1px solid var(--color-line);
+    padding-left: 1.2rem;
+  }
+  .examples .eyebrow {
+    margin-bottom: 0.4rem;
+  }
+  .discovery:is([aria-selected='true'], [data-selected='true']) {
+    box-shadow:
+      0 0 0 2px var(--accent),
+      0 5px 15px -7px color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+  .gallery [aria-selected='true'] {
+    background: var(--tint);
+  }
+  [data-theme='dark'] .gallery [aria-selected='true'] {
+    background: color-mix(in srgb, var(--accent) 12%, var(--color-paper));
+  }
+  .chosen {
+    position: absolute;
+    right: 0.45rem;
+    top: 0.45rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 1.65rem;
+    height: 1.65rem;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 0 2px var(--color-surface);
+    pointer-events: none;
+  }
+  [data-theme='dark'] .chosen {
+    color: var(--color-paper);
+  }
+  .chosen svg {
+    stroke-width: 3;
+  }
+  .solution-tile:has(.try-example:focus-visible) {
+    outline: 3px solid var(--color-red-600);
+    outline-offset: 5px;
+  }
+  .try-example:focus-visible {
+    outline: none;
+  }
+  .gallery button:focus-visible {
+    outline-offset: 5px;
+  }
+  .scenario {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    min-width: 0;
+  }
+  .showcase .scenario {
+    background: var(--color-paper);
+  }
+  .scenario label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    border: 1px solid var(--color-line-strong);
+    min-height: 44px;
+    line-height: 1.3;
+    padding: 0.45rem 0.7rem 0.45rem 0.45rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+  .scenario label:has(input:checked) {
+    color: var(--color-on-action);
+    background: var(--color-steel-900);
+    border-color: var(--color-steel-900);
+  }
+  .scenario label:has(:focus-visible) {
+    outline: 3px solid var(--color-red-600);
+    outline-offset: 2px;
+  }
+  .scenario-result {
+    display: grid;
+    margin-top: 1rem;
+    border-left: 3px solid var(--accent, var(--color-steel-900));
+    padding-left: 0.9rem;
+  }
+  .preview-dialog {
+    margin: auto;
+    width: min(36rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border-radius: var(--radius-xl);
+    border-top: 4px solid var(--accent);
+    box-shadow: var(--shadow-float);
+  }
+  .preview-dialog::backdrop {
+    background: rgb(12 25 22 / 0.48);
+  }
+  .preview-dialog .scenario {
+    border: none;
+    padding: 0;
+    margin-top: 0.7rem;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+    padding-inline-end: var(--dialog-gutter, 0px);
+  }
+  @media (max-width: 67rem) {
+    .gallery {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .showcase {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.1rem;
+    }
+    .examples {
+      grid-column: 1/-1;
+      padding: 0;
+      border: 0;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .gallery button {
+      flex-direction: row;
+      align-items: center;
+      padding-right: 1.9rem;
+    }
+    .gallery button > span:first-child {
+      width: 33%;
+      flex-shrink: 0;
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+    .gallery-name {
+      font-size: 0.9rem;
+    }
+    .gallery .chosen {
+      top: calc(50% - 0.7rem);
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+    .showcase {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 36rem) {
+    .gallery {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .gallery button > span:first-child {
+      width: 5.4rem;
+    }
+    .gallery-name {
+      min-height: 2.8rem;
+      font-size: 1rem;
+      padding-inline: 0.8rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chosen {
+    animation: check-in 260ms cubic-bezier(0.3, 1.45, 0.45, 1);
+  }
+  .discovery:is([aria-selected='true'], [data-selected='true']) {
+    animation: settle-card 260ms cubic-bezier(0.3, 1.45, 0.45, 1);
+  }
+  @keyframes check-in {
+    from {
+      scale: 0.65;
+    }
+  }
+  @keyframes settle-card {
+    from {
+      scale: 0.983;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .discovery:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 2px var(--accent),
+        0 7px 22px -6px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .discovery:hover img {
+      transform: scale(1.04);
+    }
+  }
+}

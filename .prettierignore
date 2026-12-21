@@ -1,0 +1,12 @@
+.next/
+.fixture-build/
+out/
+node_modules/
+test-results/
+playwright-report/
+coverage/
+package-lock.json
+public/
+.review-build/
+evidence/
+provenance/
